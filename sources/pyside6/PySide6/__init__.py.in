@@ -103,7 +103,7 @@ def _find_all_qt_modules():
     # and create the __all__ list on demand when needed.
     location = Path(__file__).resolve().parent
     files = os.listdir(location)
-    unordered = set(name[: name.find(".")] for name in files if name.startswith("Qt") and (
+    unordered = set(name[:(name+"_d.").find("_d.")][:(name+".").find(".")] for name in files if name.startswith("Qt") and (
                                                                 name.endswith((".pyd", ".so"))))
     ordered_part = __pre_all__
     result = []
