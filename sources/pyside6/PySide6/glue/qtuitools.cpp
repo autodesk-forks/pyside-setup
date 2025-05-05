@@ -104,7 +104,7 @@ QStringList uicArgs = {"-g", "python", QString::fromUtf8(uiFileName)};
 
 QProcess uicProcess;
 uicProcess.start(uicBin, uicArgs);
-if (!uicProcess.waitForFinished()) {
+if (!uicProcess.waitForStarted()) {
     qCritical() << "Cannot run 'uic': " << uicProcess.errorString() << " - "
                 << "Exit status " << uicProcess.exitStatus()
                 << " (" << uicProcess.exitCode() << ")\n"
