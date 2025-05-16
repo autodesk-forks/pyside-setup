@@ -77,9 +77,6 @@ set LLVM_INSTALL_DIR=%EXTERNAL_DEPENDENCIES_DIR%\libclang
 REM Location of Qt build directory (in external dependencies)
 set QTPATH=%EXTERNAL_DEPENDENCIES_DIR%\qt_%QTVERSION%
 
-REM Location of openssl directory (optional) - (in external dependencies)
-set OPENSSLPATH=%EXTERNAL_DEPENDENCIES_DIR%\openssl\1.1.1g
-
 
 REM Location of python 3 directory (in external dependencies)
 set PYTHON_DIR=%EXTERNAL_DEPENDENCIES_DIR%\cpython\%PYTHONVERSION%
@@ -165,11 +162,7 @@ if not exist %QTPATH% (
     echo aborting.
     exit /b 1
 )
-if not exist %OPENSSLPATH% (
-    echo error: OPENSSLPATH %OPENSSLPATH% does not exist.
-    echo aborting.
-    exit /b 1
-)
+
 
 
 REM Create qt.conf file
@@ -204,7 +197,7 @@ REM Before setting up, make sure that `slots` keyword is properly defined
 sed -i -e 's/\(PyType_Slot\ \*slots\)_/\1/' %PYTHON_DIR%/RelWithDebInfo/include/object.h
 
 @echo on
-%PYTHON_EXE% setup.py bdist_wheel --qtpaths=%QTPATH%\bin\qtpaths.exe --openssl=%OPENSSLPATH%\RelWithDebInfo\bin --ignore-git --parallel=%NUMBER_OF_PROCESSORS% --dist-dir=%DIST_DIR_RELWITHDEBINFO% %EXTRA_SETUP_PY_OPTS% || echo "**** Failed to build Pyside6 bdist_wheel Release ****" && exit /b 1
+%PYTHON_EXE% setup.py bdist_wheel --qtpaths=%QTPATH%\bin\qtpaths.exe --ignore-git --parallel=%NUMBER_OF_PROCESSORS% --dist-dir=%DIST_DIR_RELWITHDEBINFO% %EXTRA_SETUP_PY_OPTS% || echo "**** Failed to build Pyside6 bdist_wheel Release ****" && exit /b 1
 @echo off
 
 @REM REM Unpack the wheels
@@ -241,7 +234,7 @@ REM Ensure that pip and its required modules are installed for Python 3 (debug v
 
 REM Note: the `slots` keyword is already properly defined in the debug version
 @echo on
-%PYTHON_D_EXE% setup.py bdist_wheel --qtpaths=%QTPATH%\bin\qtpaths.exe --openssl=%OPENSSLPATH%\Debug\bin --ignore-git --parallel=%NUMBER_OF_PROCESSORS% --dist-dir=%DIST_DIR_DEBUG% %EXTRA_SETUP_PY_OPTS% || echo "**** Failed to build Pyside6 bdist_wheel Debug ****" && exit /b 1
+%PYTHON_D_EXE% setup.py bdist_wheel --qtpaths=%QTPATH%\bin\qtpaths.exe --ignore-git --parallel=%NUMBER_OF_PROCESSORS% --dist-dir=%DIST_DIR_DEBUG% %EXTRA_SETUP_PY_OPTS% || echo "**** Failed to build Pyside6 bdist_wheel Debug ****" && exit /b 1
 @echo off
 
 @REM REM Unpack the wheels
