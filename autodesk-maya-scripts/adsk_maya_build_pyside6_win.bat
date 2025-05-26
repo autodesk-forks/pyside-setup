@@ -182,7 +182,7 @@ echo Building release using %PYTHON_EXE%
 
 set LIB=%ORIGLIB%;%PYTHON_DIR%\RelWithDebInfo\libs
 echo LIB=%LIB%
-set EXTRA_SETUP_PY_OPTS=--relwithdebinfo
+set EXTRA_SETUP_PY_OPTS=--relwithdebinfo --limited-api=yes
 
 REM Ensure that pip and its required modules are installed for Python 3 (release version)
 @echo on
@@ -201,7 +201,7 @@ sed -i -e 's/\(PyType_Slot\ \*slots\)_/\1/' %PYTHON_DIR%/RelWithDebInfo/include/
 @echo off
 
 @REM REM Unpack the wheels
-@REM set WHEEL_SUFFIX=%PYSIDEVERSION%-%QTVERSION%-cp%PYTHONVERSION_AB%-cp%PYTHONVERSION_AB%%PYMALLOC_SUFFIX%-win_amd64
+@REM set WHEEL_SUFFIX=%PYSIDEVERSION%-%QTVERSION%%PYMALLOC_SUFFIX%-win_amd64
 
 @REM set PYSIDE6_WHEEL=PySide6-%WHEEL_SUFFIX%.whl
 @REM set SHIBOKEN6_WHEEL=shiboken6-%WHEEL_SUFFIX%.whl
@@ -238,7 +238,7 @@ REM Note: the `slots` keyword is already properly defined in the debug version
 @echo off
 
 @REM REM Unpack the wheels
-@REM set WHEEL_SUFFIX=%PYSIDEVERSION%-%QTVERSION%-cp%PYTHONVERSION_AB%-cp%PYTHONVERSION_AB%d%PYMALLOC_SUFFIX%-win_amd64
+@REM set WHEEL_SUFFIX=%PYSIDEVERSION%-%QTVERSION%d%PYMALLOC_SUFFIX%-win_amd64
 
 @REM set PYSIDE6_WHEEL=PySide6-%WHEEL_SUFFIX%.whl
 @REM set SHIBOKEN6_WHEEL=shiboken6-%WHEEL_SUFFIX%.whl

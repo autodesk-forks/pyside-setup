@@ -85,8 +85,8 @@ echo Python version %PYTHONVERSION% >> %INSTALL_DIR%\pyside6_version
 
 
 REM Location of the root of packaged PySide6 artifacts (RelWithDebInfo and Debug)
-set BUILD_DIRNAME_R=qfp-py%PYTHONVERSION_AdotB%-qt%QTVERSION%-64bit-relwithdebinfo
-set BUILD_DIRNAME_D=qfpdp-py%PYTHONVERSION_AdotB%-qt%QTVERSION%-64bit-debug
+set BUILD_DIRNAME_R=qfp-qt%QTVERSION%-64bit-relwithdebinfo
+set BUILD_DIRNAME_D=qfpdp-qt%QTVERSION%-64bit-debug
 set ARTIFACT_ROOT_R=%INSTALL_DIR%\%BUILD_DIRNAME_R%
 set ARTIFACT_ROOT_D=%INSTALL_DIR%\%BUILD_DIRNAME_D%
 

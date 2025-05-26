@@ -198,19 +198,19 @@ echo "NUMBER_OF_PROCESSORS=$NUMBER_OF_PROCESSORS"
 
 for BUILDTYPE in release debug;
 do
-    echo "Building $BUILDTYPE..."
+    echo "Now Building $BUILDTYPE..."
     export DEBUG_SUFFIX=
     if [ "$BUILDTYPE" == "debug" ]; then
         export BUILDTYPE_STR="Debug"
         export PYTHON_EXE=$PYTHONDEXE
-        export EXTRA_SETUP_PY_OPTS="--debug"
+        export EXTRA_SETUP_PY_OPTS="--debug --limited-api=yes"
         if [[ $isLinux -eq 1 ]]; then
             export DEBUG_SUFFIX=d
         fi
     else
         export BUILDTYPE_STR="Release"
         export PYTHON_EXE=$PYTHONEXE
-        export EXTRA_SETUP_PY_OPTS=""
+        export EXTRA_SETUP_PY_OPTS="--limited-api=yes"
     fi
 
     if [[ $isMacOS -eq 1 ]]; then

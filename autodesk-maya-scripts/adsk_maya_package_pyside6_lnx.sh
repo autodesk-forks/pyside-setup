@@ -212,7 +212,11 @@ do
     # the build directory name we are looking for is in the forms:
     # build/qfpdp-py3.9-qt6.3.1-64bit-debug/install
     # build/qfp-py3.9-qt6.3.1-64bit-release/install
-    export BUILD_DIRNAME="qfp${BT_PREFIX}-py${PYTHONVERSION_AdotB}-qt${QTVERSION}-64bit-${BUILDTYPE}"
+    # export BUILD_DIRNAME="qfp${BT_PREFIX}-qt${QTVERSION}-64bit-${BUILDTYPE}"
+    # strangely on linux, th qt provided scripts are adding the python version in the destination folder names despite th fact that
+    # we are building using th limited python api
+    export BUILD_DIRNAME="qfp${BT_PREFIX}a-py${PYTHONVERSION_AdotB}-qt${QTVERSION}-64bit-${BUILDTYPE}"
+    export DST_DIRNAME="qfp${BT_PREFIX}-qt${QTVERSION}-64bit-${BUILDTYPE}"
     export BUILDTYPE_INSTALL_DIR=build/${BUILD_DIRNAME}/install
     export BUILDTYPE_DIST_DIR=${DIST_DIR}/${BUILDTYPE}
 
@@ -224,7 +228,7 @@ do
     fi
 
     # Define the path to our install dir for the PySide6 install dir (bin, include, lib, share)
-    export PYSIDE6_ROOT_DIR="${INSTALL_DIR}/${BUILD_DIRNAME}"
+    export PYSIDE6_ROOT_DIR="${INSTALL_DIR}/${DST_DIRNAME}"
     cp -R "${BUILDTYPE_DIST_DIR}/" "$PYSIDE6_ROOT_DIR"
 done
 echo "==== Finished Assembling ===="
@@ -247,7 +251,7 @@ print()"
     echo
     echo "Tarball $tarballPath created."
     echo "Upload this to artifactory under:"
-    echo "    team-maya-generic/pyside6/$PYSIDEVERSION/Maya/Qt$QTVERSION/Python$PYTHONVERSION_AdotB/$packageDate"
+    echo "    team-maya-generic/pyside6/$PYSIDEVERSION/Maya/Qt$QTVERSION/$packageDate"
 fi
 
 echo "==== Finished ===="
