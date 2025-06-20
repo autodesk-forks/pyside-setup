@@ -163,7 +163,10 @@ elif [[ $isMacOS -eq 1 ]]; then
     # Location of libclang directory (in external dependencies)
     export CLANG_INSTALL_DIR=$EXTERNAL_DEPENDENCIES_DIR/libclang
 
-    # Platform cmake is good enough.
+    # Location of CMake directory (in external dependencies)
+    # Platform cmake is probably good enough, but just in case, we will use an
+    # artifact.
+    export PATH=$EXTERNAL_DEPENDENCIES_DIR/cmake-3.26.0-macos-universal/CMake.app/Contents/bin:$PATH
 fi
 
 # Add external dependencies dir, it contains the ninja executabl
