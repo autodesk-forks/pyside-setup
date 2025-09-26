@@ -82,9 +82,20 @@ REM Location of python 3 directory (in external dependencies)
 set PYTHON_DIR=%EXTERNAL_DEPENDENCIES_DIR%\cpython\%PYTHONVERSION%
 
 REM In Maya's python 3 module, the executables are located at the root of their respective build type folder (release or debug)
-set PYTHON_EXE=%PYTHON_DIR%\RelWithDebInfo\python.exe
-set PYTHON_D_EXE=%PYTHON_DIR%\Debug\python_d.exe
-set PYTHONEXEPATH=%PYTHON_DIR%\RelWithDebInfo;%PYTHON_DIR%\RelWithDebInfo\DLLs
+REM But if the package comes from conan (Python 3.13+), they are 2 distinct artifacts and the executables are located in the bin folder
+
+REM Determine Python artifact format based on version (3.13+ uses Conan format)
+if %PYTHONVERSION_A% GEQ 3 if %PYTHONVERSION_B% GEQ 13 (
+    REM New Conan format for Python 3.13+
+    set PYTHON_EXE=%PYTHON_DIR%\RelWithDebInfo\bin\python.exe
+    set PYTHON_D_EXE=%PYTHON_DIR%\Debug\bin\python_d.exe
+    set PYTHONEXEPATH=%PYTHON_DIR%\RelWithDebInfo\bin;%PYTHON_DIR%\RelWithDebInfo\bin\DLLs
+) else (
+    REM Legacy format for Python < 3.13
+    set PYTHON_EXE=%PYTHON_DIR%\RelWithDebInfo\python.exe
+    set PYTHON_D_EXE=%PYTHON_DIR%\Debug\python_d.exe
+    set PYTHONEXEPATH=%PYTHON_DIR%\RelWithDebInfo;%PYTHON_DIR%\RelWithDebInfo\DLLs
+)
 
 echo new PYTHON_EXE is %PYTHON_EXE%
 echo new PYTHONEXE is %PYTHONEXE%
@@ -101,10 +112,11 @@ echo PYSIDEVERSION=%PYSIDEVERSION%
 REM By default, the pyside6-uic and pyside6-rcc wrappers are installed in the Python directory during the install step.
 REM Using the --prefix option, we specify a different location where to output the files, which makes it easier to copy
 REM the wrappers in the /bin folder when packaging.
+
+REM Build directories are the same for both Python artifact formats
 set PREFIX_DIR=%WORKSPACE_DIR%\build
 set PREFIX_DIR_RELWITHDEBINFO=%PREFIX_DIR%\RelWithDebInfo
 set PREFIX_DIR_DEBUG=%PREFIX_DIR%\Debug
-
 if exist %PREFIX_DIR_RELWITHDEBINFO% (
     rmdir /s /q "%PREFIX_DIR_RELWITHDEBINFO%"
 )
